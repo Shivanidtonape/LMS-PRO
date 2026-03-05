@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6fb;
+}
+
+/* Sidebar */
+.sidebar{
+    width:240px;
+    background:#ffffff;
+    height:100vh;
+    border-right:1px solid #ddd;
+    padding:20px 15px;
+}
+
+.logo{
+    font-size:18px;
+    font-weight:700;
+    color:#5b5bd6;
+    margin-bottom:25px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:5px;
+}
+
+.menu a{
+    display:block;
+    padding:10px;
+    border-radius:6px;
+    text-decoration:none;
+    color:#444;
+    transition:0.2s;
+}
+
+.menu a:hover{
+    background:#f0f2ff;
+    color:#5b5bd6;
+}
+
+.menu a.active{
+    background:#5b5bd6;
+    color:#fff;
+}
+
+/* Dropdown */
+.dropdown > a::after{
+    content:"▼";
+    float:right;
+    font-size:10px;
+}
+
+.submenu{
+    display:none;
+    list-style:none;
+    padding-left:10px;
+}
+
+.submenu a{
+    font-size:13px;
+    padding:8px 10px;
+}
+
+.submenu .submenu{
+    padding-left:10px;
+}
+
+/* Main Content */
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* Card Container */
+.container{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.right-section{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+h2{
+    font-size:18px;
+    color:#333;
+}
+
+/* Buttons */
+.add-btn{
+    padding:8px 16px;
+    background:#5b5bd6;
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.search-box{
+    padding:8px 12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+    width:200px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #eee;
+    padding:12px;
+    text-align:left;
+    font-size:14px;
+}
+
+th{
+    background:#f4f6fb;
+    font-weight:600;
+}
+
+tr:nth-child(even){
+    background:#fafafa;
+}
+
+/* Action Buttons */
+.edit-btn{
+    padding:6px 12px;
+    border:none;
+    background:#2f6fed;
+    color:#fff;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:12px;
+    margin-right:6px;
+}
+
+.delete-btn{
+    padding:6px 12px;
+    border:none;
+    background:#e53935;
+    color:#fff;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">LMS</div>
+
+    <ul class="menu">
+        <li><a href="dashboard.html">Super Admin</a></li>
+        <li><a href="employedetails.html" class="active">Employee</a></li>
+        <li><a href="leadslist.html">Leads</a></li>
+        <!--<li><a href="follow-uplist.html">Follow-up</a></li>-->
+        <li><a href="quotationlist.html">Quotation</a></li>
+
+        <!-- Account Setting Dropdown -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleMenu('accountMenu')">Account Setting</a>
+
+            <ul class="submenu" id="accountMenu">
+                <li><a href="pass.html">Change Password</a></li>
+                <li><a href="#">Add Status</a></li>
+                <li><a href="#">Add Role</a></li>
+                <li><a href="#">Add Product Field</a></li>
+
+                <!-- Sequence Dropdown -->
+                <li class="dropdown">
+                    <a href="#" onclick="toggleMenu('sequenceMenu')">Sequences</a>
+
+                    <ul class="submenu" id="sequenceMenu">
+                        <li><a href="#">Employee ID Sequence</a></li>
+                        <li><a href="#">Quotation Number Sequence</a></li>
+                        <li><a href="#">Invoice Sequence</a></li>
+                        <li><a href="#">Proforma Invoice Sequence</a></li>
+                        <li><a href="#">Payment Receives Sequence</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="container">
+
+        <div class="header">
+            <h2>Employee Details</h2>
+
+            <div class="right-section">
+                <a href="employeeform.html" class="add-btn">+ Add Employee</a>
+                <input type="text" class="search-box" placeholder="Search Employee">
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>EMP001</td>
+                    <td>Vitthal Mate</td>
+                    <td>9876543210</td>
+                    <td>vitthal@email.com</td>
+                    <td>Sales</td>
+                    <td>Telecaller</td>
+                    <td>
+                        <button class="edit-btn">Edit</button>
+                        <button class="delete-btn">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>EMP002</td>
+                    <td>Navnath Mate</td>
+                    <td>9123456780</td>
+                    <td>navnath@email.com</td>
+                    <td>HR</td>
+                    <td>Business Development Manager</td>
+                    <td>
+                        <button class="edit-btn">Edit</button>
+                        <button class="delete-btn">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+function toggleMenu(id){
+    const menu = document.getElementById(id);
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

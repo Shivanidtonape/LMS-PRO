@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Client | LMS</title>
+
+  <!-- Phone input library CSS -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/css/intlTelInput.css"/>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .field.full {
+      width: 100%;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+
+    button.cancel {
+      background: #e5e7eb;
+    }
+
+    button.save {
+      background: #4f46e5;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container"> 
+  <h2>Client Details</h2>
+
+  <form>
+    <div class="row">
+      <div class="field">
+        <label>Client Name *</label>
+        <input type="text" placeholder="Enter client name" required>
+      </div>
+      <div class="field">
+        <label>Company Name</label>
+        <input type="text" placeholder="Enter company name">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Mobile Number *</label>
+        <input id="phone" type="tel" placeholder="Enter Mobile Number" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" placeholder="Enter email">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Lead Source</label>
+        <select>
+          <option>Select Source</option>
+          <option>Website</option>
+          <option>Referral</option>
+          <option>Call</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Client Type</label>
+        <select>
+          <option>Select Type</option>
+          <option>Individual</option>
+          <option>Company</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field full">
+      <label>Address</label>
+      <textarea placeholder="Enter address"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>City</label>
+        <input type="text" placeholder="Enter city">
+      </div>
+      <div class="field">
+        <label>State</label>
+        <input type="text" placeholder="Enter state">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Pincode</label>
+        <input type="text" placeholder="Enter pincode">
+      </div>
+      <div class="field">
+        <label>Assigned To</label>
+        <select>
+          <option>Select Employee</option>
+          <option>Employee A</option>
+          <option>Employee B</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field full">
+      <label>Remarks</label>
+      <textarea placeholder="Enter remarks"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="cancel">Cancel</button>
+      <button type="submit" class="save">Save Client</button>
+    </div>
+  </form>
+</div>
+
+<!-- Phone input library JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/intlTelInput.min.js"></script>
+
+<script>
+  const phoneInput = document.querySelector("#phone");
+
+  const iti = window.intlTelInput(phoneInput, {
+    initialCountry: "in",
+    separateDialCode: true,
+    nationalMode: true,
+    utilsScript:
+      "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/utils.js"
+  });
+
+  // ✅ ONLY NUMBERS + EXACTLY 10 DIGITS
+  phoneInput.addEventListener("input", () => {
+    phoneInput.value = phoneInput.value
+      .replace(/\D/g, "")     // remove non-digits
+      .slice(0, 10);          // limit to 10 digits
+  });
+
+  // ✅ BLOCK PASTE OF INVALID DATA
+  phoneInput.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const pasted = (e.clipboardData || window.clipboardData)
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 10);
+    phoneInput.value = pasted;
+  });
+</script>
+
+</body>
+</html>

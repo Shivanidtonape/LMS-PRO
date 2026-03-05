@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Lead</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6fb;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+    width:240px;
+    background:#ffffff;
+    height:100vh;
+    border-right:1px solid #ddd;
+    padding:20px 15px;
+}
+
+.logo{
+    font-size:18px;
+    font-weight:700;
+    color:#5b5bd6;
+    margin-bottom:25px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:5px;
+}
+
+.menu li a{
+    display:block;
+    padding:10px;
+    border-radius:6px;
+    text-decoration:none;
+    color:#444;
+    transition:0.2s;
+}
+
+.menu li a:hover{
+    background:#f0f2ff;
+    color:#5b5bd6;
+}
+
+.menu li a.active{
+    background:#5b5bd6;
+    color:#fff;
+    font-weight:600;
+}
+
+/* Dropdown */
+.dropdown > a::after{
+    content:"▼";
+    float:right;
+    font-size:10px;
+}
+
+.submenu{
+    display:none;
+    list-style:none;
+    padding-left:10px;
+}
+
+.submenu a{
+    font-size:13px;
+    padding:8px 10px;
+}
+
+.submenu .submenu{
+    padding-left:10px;
+}
+
+/* ===== Main Content ===== */
+.main{
+    flex:1;
+    padding:20px 30px;
+}
+
+/* ===== Form Design ===== */
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+h3{
+    font-size:18px;
+}
+
+hr{
+    margin:10px 0 20px;
+} 
+
+.row{
+    display:flex;
+    gap:20px;
+    margin-bottom:16px;
+}
+
+.col{
+    flex:1;
+}
+
+label{
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px 10px;
+    border:1px solid #cfcfcf;
+    border-radius:4px;
+    font-size:14px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+input[type="file"]{
+    padding:6px;
+}
+
+.actions{
+    text-align:right;
+    margin-top:20px;
+}
+
+button{
+    padding:8px 18px;
+    border:1px solid #999;
+    background:#f0f0f0;
+    cursor:pointer;
+    border-radius:4px;
+    font-weight:600;
+}
+
+button[type="submit"]{
+    background:#e6e6e6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">LMS</div>
+    <ul class="menu">
+        <li><a href="dashboard.html">Super Admin</a></li>
+        <li><a href="employeedetails.html">Employee</a></li>
+        <li><a href="leadslist.html" class="active">Leads</a></li>
+        <!--<li><a href="follow-uplist.html">Follow-up</a></li>-->
+        <li><a href="quotationlist.html">Quotation</a></li>
+
+        <!-- Account Setting Dropdown -->
+        <li class="dropdown">
+            <a href="#" onclick="toggleMenu('accountMenu')">Account Setting</a>
+            <ul class="submenu" id="accountMenu">
+                <li><a href="pass.html">Change Password</a></li>
+                <li><a href="#">Add Status</a></li>
+                <li><a href="#">Add Role</a></li>
+                <li><a href="#">Add Product Field</a></li>
+
+                <!-- Sequence Dropdown -->
+                <li class="dropdown">
+                    <a href="#" onclick="toggleMenu('sequenceMenu')">Sequences</a>
+                    <ul class="submenu" id="sequenceMenu">
+                        <li><a href="#">Employee ID Sequence</a></li>
+                        <li><a href="#">Quotation Number Sequence</a></li>
+                        <li><a href="#">Invoice Sequence</a></li>
+                        <li><a href="#">Proforma Invoice Sequence</a></li>
+                        <li><a href="#">Payment Receives Sequence</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="container">
+
+    <h3>Create Lead</h3>
+    <hr>
+
+    <form>
+
+        <div class="row">
+            <div class="col">
+                <label>Lead Source *</label>
+                <select>
+                    <option>Select Lead Source</option>
+                    <option>Manual</option>
+                    <option>Website</option>
+                    <option>Call</option>
+                </select>
+            </div>
+
+            <div class="col">
+                <label>Lead Status *</label>
+                <select>
+                    <option>Select Lead Status</option>
+                    <option>New</option>
+                    <option>Contacted</option>
+                    <option>Pending</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Contact Person *</label>
+                <input type="text" placeholder="Enter contact person name">
+            </div>
+
+            <div class="col">
+                <label>Company Name *</label>
+                <input type="text" placeholder="Enter company name">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Mobile Number *</label>
+                <input type="text" placeholder="Enter 10 digit mobile number">
+            </div>
+
+            <div class="col">
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter email address">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>WhatsApp Number</label>
+                <input type="text" placeholder="Enter 10 digit WhatsApp number">
+            </div>
+
+            <div class="col">
+                <label>Next Follow Up Date</label>
+                <input type="date">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Address</label>
+                <textarea rows="3" placeholder="Enter full address"></textarea>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>City</label>
+                <input type="text" placeholder="Enter city name">
+            </div>
+
+            <div class="col">
+                <label>Pincode</label>
+                <input type="text" placeholder="Enter 6 digit pincode">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Requirement</label>
+                <select>
+                    <option>Select Requirement</option>
+                    <option>Website Development</option>
+                    <option>CRM Software</option>
+                    <option>Digital Marketing</option>
+                    <option>Telecom Service</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col">
+                <label>Attach Document (PDF / Image)</label>
+                <input type="file" multiple>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Product / Service Requirement</label>
+                <textarea rows="4" placeholder="Describe product or service requirement"></textarea>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Notes & Remarks</label>
+                <textarea rows="4" placeholder="Internal notes or remarks"></textarea>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button">Cancel</button>
+            <button type="submit">Save Lead</button>
+        </div>
+
+    </form>
+
+</div>
+</div>
+
+<script>
+function toggleMenu(id){
+    const menu = document.getElementById(id);
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

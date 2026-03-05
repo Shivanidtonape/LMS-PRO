@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- ✅ CSP FIX for Live Server -->
+<meta http-equiv="Content-Security-Policy"
+content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+
+<title>Login | LMS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ✅ Proper favicon (keep file in same folder) -->
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', sans-serif;}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(120deg,#4e73df,#1cc88a);
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    padding:35px 28px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2{text-align:center;margin-bottom:20px;color:#333;}
+
+.form-group{margin-bottom:16px;}
+
+label{
+    display:block;
+    font-size:14px;
+    margin-bottom:6px;
+    color:#555;
+}
+
+input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#4e73df;
+    outline:none;
+    box-shadow:0 0 0 2px rgba(78,115,223,0.15);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4e73df;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{background:#2e59d9;}
+
+.footer-text{
+    text-align:center;
+    font-size:12px;
+    margin-top:15px;
+    color:#888;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.success{
+    color:green;
+    font-size:13px;
+    text-align:center;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<form id="loginForm">
+<h2>LMS Login</h2>
+
+<div class="error" id="loginError"></div>
+<div class="success" id="loginSuccess"></div>
+
+<div class="form-group">
+<label>Email / Username</label>
+<input type="text" id="loginUsername" placeholder="Enter email or username" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="loginPassword" placeholder="Enter password" required>
+</div>
+
+<button type="submit">Login</button>
+<div class="footer-text">Lead Management System</div>
+</form>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+    const errorBox = document.getElementById("loginError");
+    const successBox = document.getElementById("loginSuccess");
+
+    errorBox.innerText = "";
+    successBox.innerText = "";
+
+    if(!username || !password){
+        errorBox.innerText = "Please enter email and password";
+        return;
+    }
+
+    try{
+        const response = await fetch("http://127.0.0.1:5000/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if(response.ok){
+
+            // ✅ Save user session
+            localStorage.setItem("lms_user_name", data.name);
+            localStorage.setItem("lms_user_role", data.role);
+
+            successBox.innerText = "Login successful ✅";
+
+            setTimeout(()=>{
+
+                // 🔥 ROLE BASED REDIRECT (LIVE SERVER SAFE PATH)
+                if(data.role === "admin"){
+                    window.location.href = "dashboard.html";
+                }
+                else if(data.role === "manager"){
+                    window.location.href = "manager_dashboard.html";
+                }
+                else{
+                    window.location.href = "employee_dashboard.html";
+                }
+
+            },800);
+
+        }else{
+            errorBox.innerText = data.message || "Invalid credentials ❌";
+        }
+
+    }catch(err){
+        errorBox.innerText = "Backend server not running ❌";
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>

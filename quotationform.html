@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS | Create Quotation</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{display:flex;background:#f4f6fb;}
+
+/* Sidebar – SAME AS DASHBOARD */
+.sidebar{
+    width:240px;
+    background:#ffffff;
+    height:100vh;
+    border-right:1px solid #ddd;
+    padding:20px 15px;
+}
+.logo{
+    font-size:18px;
+    font-weight:700;
+    color:#5b5bd6;
+    margin-bottom:25px;
+}
+.menu{list-style:none;}
+.menu li{margin-bottom:5px;}
+.menu a{
+    display:block;
+    padding:10px;
+    border-radius:6px;
+    text-decoration:none;
+    color:#444;
+    transition:0.2s;
+}
+.menu a:hover{
+    background:#f0f2ff;
+    color:#5b5bd6;
+}
+.menu a.active{
+    background:#5b5bd6;
+    color:#fff;
+}
+
+/* Dropdown */
+.dropdown > a::after{
+    content:"▼";
+    float:right;
+    font-size:10px;
+}
+.submenu{
+    display:none;
+    list-style:none;
+    padding-left:10px;
+}
+.submenu a{
+    font-size:13px;
+    padding:8px 10px;
+}
+.submenu .submenu{padding-left:10px;}
+
+/* MAIN */
+.main{flex:1;padding:30px;}
+.card{background:#fff;padding:25px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.06);}
+h2{margin-bottom:20px;color:#333;}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:15px;}
+.form-group{display:flex;flex-direction:column;}
+label{font-size:13px;margin-bottom:5px;color:#444;font-weight:600;}
+input,select,textarea{padding:9px 10px;border:1px solid #ccc;border-radius:8px;font-size:13px;}
+textarea{resize:none;}
+
+.table{width:100%;border-collapse:collapse;margin-top:15px;}
+.table th{background:#7c3aed;color:#fff;padding:10px;font-size:13px;}
+.table td{border-bottom:1px solid #eee;padding:8px;}
+.table input,.table select{width:100%;border:none;outline:none;font-size:13px;background:transparent;}
+
+.total-box{width:300px;margin-left:auto;margin-top:20px;}
+.total-box div{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px;}
+.total-box .grand{font-weight:700;font-size:16px;}
+
+.btn-group{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;}
+.btn{padding:10px 18px;border:none;border-radius:8px;cursor:pointer;font-size:14px;}
+.btn-save{background:#5b5bd6;color:#fff;}
+.btn-cancel{background:#e5e7eb;}
+.btn-add{background:#10b981;color:#fff;margin-top:10px;}
+.btn-del{background:#ef4444;color:#fff;padding:5px 10px;font-size:12px;}
+.btn-action{background:#3b82f6;color:#fff;}
+
+/* PRINT */
+@page{margin:0;}
+@media print{
+body{background:#fff;}
+.sidebar{display:none;}
+.btn-group{display:none;}
+.btn-add{display:none;}
+.table th:last-child,
+.table td:last-child{display:none;}
+.main{padding:0;}
+.card{box-shadow:none;border:none;margin:0;}
+input,select,textarea{border:none;}
+h2{margin-top:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ DASHBOARD SAME SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">LMS</div>
+    <ul class="menu">
+        <li><a href="dashboard.html">Super Admin</a></li>
+        <li><a href="employeedetails.html">Employee</a></li>
+        <li><a href="leadslist.html">Leads</a></li>
+        <!--<li><a href="follow-uplist.html">Follow-up</a></li>-->
+        <li><a href="quotationlist.html" class="active">Quotation</a></li>
+
+        <li class="dropdown">
+            <a href="#" onclick="toggleMenu('accountMenu')">Account Setting</a>
+            <ul class="submenu" id="accountMenu">
+                <li><a href="pass.html">Change Password</a></li>
+                <li><a href="#">Add Status</a></li>
+                <li><a href="#">Add Role</a></li>
+                <li><a href="#">Add Product Field</a></li>
+
+                <li class="dropdown">
+                    <a href="#" onclick="toggleMenu('sequenceMenu')">Sequences</a>
+                    <ul class="submenu" id="sequenceMenu">
+                        <li><a href="#">Employee ID Sequence</a></li>
+                        <li><a href="#">Quotation Number Sequence</a></li>
+                        <li><a href="#">Invoice Sequence</a></li>
+                        <li><a href="#">Proforma Invoice Sequence</a></li>
+                        <li><a href="#">Payment Receives Sequence</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="card">
+
+<h2>Create Quotation</h2>
+
+<div class="form-grid">
+<div class="form-group">
+<label>Quotation ID</label>
+<input type="text" placeholder="Enter quotation ID">
+</div>
+
+<div class="form-group">
+<label>Customer Name</label>
+<input type="text" id="customerName" placeholder="Enter customer name">
+</div>
+
+<div class="form-group">
+<label>Mobile Number</label>
+<input type="text" id="mobile" placeholder="Enter mobile number">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email">
+</div>
+
+<div class="form-group">
+<label>Valid Till</label>
+<input type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select>
+<option>Approved</option>
+<option>Sent</option>
+<option>Draft</option>
+<option>Rejected</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" id="quotationDate">
+</div>
+</div>
+
+<table class="table">
+<thead>
+<tr>
+<th style="width:35%">Product / Service</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Tax %</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="itemBody"></tbody>
+</table>
+
+<button class="btn btn-add" onclick="addRow()">+ Add Row</button>
+
+<div class="form-group" style="margin-top:15px;">
+<label>Notes</label>
+<textarea rows="3" placeholder=""></textarea>
+</div>
+
+<div class="total-box">
+<div><span>Sub Total</span><span id="subTotal">₹0.00</span></div>
+<div><span>Tax</span><span id="taxTotal">₹0.00</span></div>
+<div class="grand"><span>Grand Total</span><span id="grandTotal">₹0.00</span></div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-save">Save Quotation</button>
+<button class="btn btn-action" onclick="printPDF()">Print PDF</button>
+<button class="btn btn-action" onclick="downloadPDF()">Download</button>
+<button class="btn btn-action" onclick="sendWhatsApp()">WhatsApp</button>
+<button class="btn btn-action" onclick="sendEmail()">Email</button>
+<button class="btn btn-cancel">Cancel</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function toggleMenu(id){
+    const menu = document.getElementById(id);
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+window.onload = function () {
+let today = new Date().toISOString().split('T')[0];
+document.getElementById("quotationDate").value = today;
+addRow();
+};
+
+function addRow(){
+let row = `
+<tr>
+<td>
+<select class="product" onchange="setPrice(this)">
+<option value="">Select Product</option>
+<option value="5000">CRM Software</option>
+<option value="8000">ERP System</option>
+<option value="120000">Website Development</option>
+<option value="15000">Mobile App Development</option>
+<option value="7000">Digital Marketing</option>
+</select>
+</td>
+<td><input type="number" class="qty" oninput="calculateRow(this)"></td>
+<td><input type="number" class="price" oninput="calculateRow(this)"></td>
+<td><input type="number" class="tax" oninput="calculateRow(this)"></td>
+<td><input type="number" class="total" readonly></td>
+<td><button class="btn-del" onclick="deleteRow(this)">X</button></td>
+</tr>`;
+document.getElementById("itemBody").insertAdjacentHTML("beforeend", row);
+}
+
+function deleteRow(btn){
+btn.closest("tr").remove();
+calculateTotals();
+}
+
+function setPrice(select){
+let price = select.value;
+let row = select.closest("tr");
+row.querySelector(".price").value = price;
+calculateRow(select);
+}
+
+function calculateRow(input){
+let row = input.closest("tr");
+let qty = parseFloat(row.querySelector(".qty").value) || 0;
+let price = parseFloat(row.querySelector(".price").value) || 0;
+let tax = parseFloat(row.querySelector(".tax").value) || 0;
+
+let total = qty * price;
+let taxAmount = total * (tax/100);
+let finalTotal = total + taxAmount;
+
+row.querySelector(".total").value = finalTotal.toFixed(2);
+calculateTotals();
+}
+
+function calculateTotals(){
+let subTotal = 0;
+let taxTotal = 0;
+
+document.querySelectorAll("#itemBody tr").forEach(row=>{
+let qty = parseFloat(row.querySelector(".qty").value) || 0;
+let price = parseFloat(row.querySelector(".price").value) || 0;
+let tax = parseFloat(row.querySelector(".tax").value) || 0;
+
+let rowTotal = qty * price;
+let rowTax = rowTotal * (tax/100);
+
+subTotal += rowTotal;
+taxTotal += rowTax;
+});
+
+let grandTotal = subTotal + taxTotal;
+
+document.getElementById("subTotal").innerText = "₹" + subTotal.toFixed(2);
+document.getElementById("taxTotal").innerText = "₹" + taxTotal.toFixed(2);
+document.getElementById("grandTotal").innerText = "₹" + grandTotal.toFixed(2);
+}
+
+function printPDF(){window.print();}
+function downloadPDF(){window.print();}
+
+function sendWhatsApp(){
+let total = document.getElementById("grandTotal").innerText;
+let name = document.getElementById("customerName").value;
+let msg = `Quotation for ${name} | Total: ${total}`;
+window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+function sendEmail(){
+let total = document.getElementById("grandTotal").innerText;
+let name = document.getElementById("customerName").value;
+let email = document.getElementById("email").value;
+let subject = "Quotation";
+let body = `Hello ${name}, Your quotation total is ${total}`;
+window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
